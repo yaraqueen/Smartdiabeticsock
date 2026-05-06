@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Before Dead — Smart Diabetic Sock</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#B03A2E;--red2:#922B21;--cream:#FAF8F5;--dark:#1C1C1C;--mid:#6B6B6B;--line:#E8E4DF;
+  --serif:'Playfair Display',serif;--sans:'Outfit',sans-serif;
+}
+body{font-family:var(--sans);background:#fff;color:var(--dark);overflow-x:hidden}
+
+nav{padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-size:1.1rem;color:var(--red)}
+.nav-right{font-size:13px;color:var(--mid)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;overflow:hidden}
+.hero-left{background:var(--cream);padding:5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+.hero-left h1{font-family:var(--serif);font-size:3.6rem;line-height:1.1;margin-bottom:1.5rem;color:var(--dark)}
+.hero-left h1 span{color:var(--red);font-style:italic}
+.hero-left p{font-size:1rem;color:var(--mid);line-height:1.8;max-width:400px;margin-bottom:2.5rem}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid var(--line);border-radius:100px;padding:7px 18px;font-size:13px;color:var(--mid)}
+.pill.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+
+.hero-right{background:var(--dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-right::after{content:'';position:absolute;width:350px;height:350px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);top:50%;left:50%;transform:translate(-50%,-50%)}
+.sock-wrap{position:relative;z-index:1}
+.sock-wrap svg{width:220px;height:260px;filter:drop-shadow(0 20px 60px rgba(176,58,46,0.35))}
+
+.problem-section{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.section-title{font-family:var(--serif);font-size:2.2rem;line-height:1.25;color:var(--dark);margin-bottom:1.5rem}
+.section-body{font-size:15px;color:var(--mid);line-height:1.9}
+.stat-box{background:var(--cream);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.stat-item{display:flex;align-items:center;gap:1.5rem}
+.stat-num{font-family:var(--serif);font-size:2.8rem;color:var(--red);min-width:90px;line-height:1}
+.stat-desc{font-size:14px;color:var(--mid);line-height:1.6}
+.stat-divider{height:1px;background:var(--line)}
+
+.solution-section{background:var(--cream);padding:6rem 3rem}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.sol-card{background:#fff;border-radius:14px;padding:2rem;border:1px solid var(--line);transition:transform 0.2s,box-shadow 0.2s}
+.sol-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.07)}
+.sol-dot{width:10px;height:10px;border-radius:50%;margin-bottom:1.2rem}
+.sol-dot.t{background:#C0392B}
+.sol-dot.h{background:#2471A3}
+.sol-dot.p{background:#7D3C98}
+.sol-card h3{font-size:15px;font-weight:500;margin-bottom:0.6rem;color:var(--dark)}
+.sol-card p{font-size:13px;color:var(--mid);line-height:1.7}
+.sol-tag{display:inline-block;margin-top:1rem;font-size:11px;font-weight:500;padding:4px 12px;border-radius:100px;letter-spacing:0.04em}
+.tag-t{background:#FADBD8;color:#922B21}
+.tag-h{background:#D6EAF8;color:#1A5276}
+.tag-p{background:#E8DAEF;color:#6C3483}
+
+.pricing-section{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.price-card{border:1.5px solid var(--dark);border-radius:20px;padding:3rem;position:relative;overflow:hidden}
+.price-card::before{content:'Best Value';position:absolute;top:20px;right:-28px;background:var(--red);color:#fff;font-size:11px;font-weight:500;padding:5px 36px;transform:rotate(35deg);letter-spacing:0.05em}
+.price-big{font-family:var(--serif);font-size:5rem;color:var(--dark);line-height:1;margin-bottom:0.3rem}
+.price-big span{font-size:2rem;vertical-align:super}
+.price-per{font-size:13px;color:var(--mid);margin-bottom:2rem}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.9rem;margin-bottom:2.5rem}
+.price-features li{font-size:14px;color:var(--mid);display:flex;align-items:center;gap:10px;line-height:1.5}
+.check{width:18px;height:18px;border-radius:50%;background:var(--red);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.check::after{content:'';width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.buy-btn{width:100%;background:var(--dark);color:#fff;border:none;padding:15px;border-radius:10px;font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;transition:background 0.2s}
+.buy-btn:hover{background:var(--red)}
+.margins-list{display:flex;flex-direction:column;gap:1.5rem}
+.margin-row{display:flex;flex-direction:column;gap:6px}
+.margin-label{font-size:13px;color:var(--mid)}
+.margin-bar-bg{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.margin-bar{height:100%;border-radius:4px;background:var(--red)}
+.margin-val{font-size:13px;font-weight:500;color:var(--dark)}
+
+.where-section{background:var(--dark);padding:6rem 3rem}
+.where-section .section-label{color:rgba(176,58,46,0.9)}
+.where-section .section-title{color:#fff}
+.where-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
+.where-card{border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:1.8rem;transition:border-color 0.2s}
+.where-card:hover{border-color:rgba(176,58,46,0.6)}
+.where-card h3{font-size:15px;font-weight:500;color:#fff;margin-bottom:0.6rem}
+.where-card p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6}
+.where-num{font-family:var(--serif);font-size:2rem;color:rgba(176,58,46,0.5);margin-bottom:0.8rem}
+
+footer{padding:2rem 3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mid)}
+.footer-logo{font-family:var(--serif);color:var(--red);font-size:1rem}
+
+@media(max-width:700px){
+  .hero,.problem-section,.pricing-section{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .solution-grid,.where-grid{grid-template-columns:1fr}
+  nav,footer{padding:1rem 1.5rem}
+  .hero-left,.problem-section,.solution-section,.pricing-section,.where-section{padding:3rem 1.5rem}
+  .hero-left h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;gap:10px">
+    <svg width="32" height="32" viewBox="0 0 52 52" fill="none">
+      <circle cx="26" cy="26" r="24" fill="#FADBD8" stroke="#B03A2E" stroke-width="1.5"/>
+      <path d="M18 30 Q26 18 34 30" stroke="#B03A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="26" cy="32" r="4" fill="#B03A2E" opacity="0.9"/>
+      <path d="M14 38 Q26 42 38 38" stroke="#B03A2E" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+    </svg>
+    <div class="logo">Red Before Dead</div>
+  </div>
+  <div class="nav-right">ITEX 2026 · IP NO: SA 1020263323</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Smart Diabetic Sock</div>
+    <h1>Turns <span>red</span><br>before it's<br>too late</h1>
+    <p>A battery-free sock that detects foot ulcers 14 days before clinical diagnosis — no electronics, no app, no complexity.</p>
+    <div class="pill-row">
+      <span class="pill red">$27 per pair</span>
+      <span class="pill">No batteries</span>
+      <span class="pill">Washable 6 months</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="sock-wrap">
+      <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M65 30 L65 175 Q65 225 120 235 Q175 245 195 200 L210 165 Q218 148 200 140 L172 136 L172 30 Z" fill="#2C2C2C" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <path d="M65 30 L65 70 L172 70 L172 30 Z" fill="rgba(255,255,255,0.05)"/>
+        <path d="M65 50 L172 50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <path d="M65 65 L172 65" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <path d="M108 200 Q135 218 165 204" stroke="#B03A2E" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+        <path d="M80 180 Q92 196 108 198" stroke="#B03A2E" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+        <path d="M172 148 Q185 145 193 152" stroke="#C0392B" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="120" cy="195" r="6" fill="#E74C3C" opacity="0.7">
+          <animate attributeName="opacity" values="0.7;0.2;0.7" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="problem-section">
+  <div>
+    <div class="section-label">The Problem</div>
+    <div class="section-title">Diabetics can't feel their feet — until it's too late</div>
+    <div class="section-body">25% of diabetic patients face foot amputation because nerve damage prevents them from feeling ulcers as they form. Existing smart socks cost $199–$299, require charging, and are too complex for everyday use. No simple, affordable solution exists.</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-item">
+      <div class="stat-num">25%</div>
+      <div class="stat-desc">of diabetics face foot amputation due to undetected ulcers</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">$299</div>
+      <div class="stat-desc">average cost of competing smart socks — with batteries and apps</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-desc">simple, affordable, battery-free solutions on the market today</div>
+    </div>
+  </div>
+</section>
+
+<section class="solution-section">
+  <div class="section-label">The Solution</div>
+  <div class="section-title">Three smart powders. One clear warning.</div>
+  <div class="solution-grid">
+    <div class="sol-card">
+      <div class="sol-dot t"></div>
+      <h3>Thermochromic</h3>
+      <p>Reacts to abnormal foot temperature — an early indicator of inflammation and tissue damage.</p>
+      <span class="sol-tag tag-t">Triggers at 38–40°C</span>
+    </div>
+    <div class="sol-card">
+      <div class="sol-dot h"></div>
+      <h3>Hydrochromic</h3>
+      <p>Detects excessive moisture and wound exudate — a key sign that an ulcer is forming beneath the skin.</p>
+      <span class="sol-tag tag-h">Humidity 85–95%</span>
+    </div>
+    <div class="sol-card">
+      <div class="sol-dot p"></div>
+      <h3>Halochromic</h3>
+      <p>Measures pH changes from bacterial activity and tissue breakdown — the most precise diagnostic signal.</p>
+      <span class="sol-tag tag-p">pH 7.5–8.5</span>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div>
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Affordable by design</div>
+    <div class="margins-list">
+      <div class="margin-row">
+        <div class="margin-label">Gross margin per pair</div>
+        <div class="margin-bar-bg"><div class="margin-bar" style="width:51.9%"></div></div>
+        <div class="margin-val">51.9%</div>
+      </div>
+      <div class="margin-row">
+        <div class="margin-label">Break-even point</div>
+        <div class="margin-bar-bg"><div class="margin-bar" style="width:34.7%"></div></div>
+        <div class="margin-val">347 pairs (34.7% of batch)</div>
+      </div>
+      <div class="margin-row">
+        <div class="margin-label">Margin of safety</div>
+        <div class="margin-bar-bg"><div class="margin-bar" style="width:65.3%"></div></div>
+        <div class="margin-val">65.3%</div>
+      </div>
+      <div class="margin-row">
+        <div class="margin-label">Return on investment</div>
+        <div class="margin-bar-bg"><div class="margin-bar" style="width:51.3%"></div></div>
+        <div class="margin-val">51.3% on $17,850 invested</div>
+      </div>
+    </div>
+  </div>
+  <div class="price-card">
+    <div class="price-big"><span>$</span>27</div>
+    <div class="price-per">per pair · first batch of 1,000 pairs</div>
+    <ul class="price-features">
+      <li><span class="check"></span>No batteries or electronics ever</li>
+      <li><span class="check"></span>Washable and reusable for 6 months</li>
+      <li><span class="check"></span>90% detection accuracy</li>
+      <li><span class="check"></span>14-day early warning system</li>
+      <li><span class="check"></span>100% biodegradable cotton</li>
+      <li><span class="check"></span>Non-toxic, zero e-waste</li>
+    </ul>
+    <button class="buy-btn">Order Now</button>
+  </div>
+</section>
+
+<section class="where-section">
+  <div class="section-label">Where to buy</div>
+  <div class="section-title">Available everywhere patients need it</div>
+  <div class="where-grid">
+    <div class="where-card">
+      <div class="where-num">01</div>
+      <h3>Online Store</h3>
+      <p>Direct-to-patient via our e-store with worldwide shipping.</p>
+    </div>
+    <div class="where-card">
+      <div class="where-num">02</div>
+      <h3>Amazon</h3>
+      <p>Listed on major e-tailers for instant purchase and fast delivery.</p>
+    </div>
+    <div class="where-card">
+      <div class="where-num">03</div>
+      <h3>Diabetic Clinics</h3>
+      <p>Partnering with endocrinology and podiatry clinics to reach at-risk patients.</p>
+    </div>
+    <div class="where-card">
+      <div class="where-num">04</div>
+      <h3>Podiatrists</h3>
+      <p>Prescribed directly by foot care specialists as part of diabetes management.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Red Before Dead</div>
+  <div>Yara Ali Modhi · Tuwaiq Academy · ITEX 2026</div>
+</footer>
+
+</body>
+</html>
